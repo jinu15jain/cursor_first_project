@@ -22,11 +22,7 @@ def protobufVersion = '3.25.3'
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
 
-    implementation 'org.lognet:grpc-spring-boot-starter:5.1.5'
-
-    implementation "io.grpc:grpc-netty-shaded:${grpcVersion}"
-    implementation "io.grpc:grpc-protobuf:${grpcVersion}"
-    implementation "io.grpc:grpc-stub:${grpcVersion}"
+    implementation 'io.github.lognet:grpc-spring-boot-starter:5.1.5'
 
     compileOnly "org.apache.tomcat:annotations-api:6.0.53"
 
