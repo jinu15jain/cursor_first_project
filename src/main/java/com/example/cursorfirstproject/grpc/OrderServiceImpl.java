@@ -8,11 +8,11 @@ public class OrderServiceImpl extends OrderServiceGrpc.OrderServiceImplBase {
 
     @Override
     public void createOrder(CreateOrderRequest request, StreamObserver<CreateOrderResponse> responseObserver) {
-        CreateOrderResponse response = CreateOrderResponse.newBuilder()
+        CreateOrderResponse.Builder builder = CreateOrderResponse.newBuilder()
                 .setId(java.util.UUID.randomUUID().toString())
-                .setItem(request.getItem())
-                .setQuantity(request.getQuantity())
-                .build();
+                .addAllItems(request.getItemsList());
+
+        CreateOrderResponse response = builder.build();
 
         responseObserver.onNext(response);
         responseObserver.onCompleted();

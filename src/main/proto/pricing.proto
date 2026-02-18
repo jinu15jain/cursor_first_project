@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.cursorfirstproject.grpc";
+option java_outer_classname = "PricingProto";
+
+package orders;
+
+message Money {
+  int64 amount   = 1; // minor units, e.g. cents
+  string currency = 2; // ISO 4217, e.g. "USD"
+}
+
+enum TaxType {
+  TAX_TYPE_UNSPECIFIED = 0;
+  TAX_TYPE_VAT         = 1;
+  TAX_TYPE_GST         = 2;
+  TAX_TYPE_SALES_TAX   = 3;
+}
+
+message Tax {
+  TaxType type = 1;
+  Money amount = 2;
+}
+
+message Pricing {
+  Money original_price    = 1;
+  Money discounted_price  = 2;
+  repeated Tax taxes      = 3;
+}
+
