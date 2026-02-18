@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.cursorfirstproject.grpc";
+option java_outer_classname = "OrderProto";
+
+package orders;
+
+service OrderService {
+  rpc CreateOrder (CreateOrderRequest) returns (CreateOrderResponse);
+  rpc ListOrders (ListOrdersRequest) returns (ListOrdersResponse);
+}
+
+message CreateOrderRequest {
+  string item = 1;
+  int32 quantity = 2;
+}
+
+message CreateOrderResponse {
+  string id = 1;
+  string item = 2;
+  int32 quantity = 3;
+}
+
+message ListOrdersRequest {
+}
+
+message ListOrdersResponse {
+  repeated CreateOrderResponse orders = 1;
+}
+
